@@ -1,0 +1,1183 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Canela &amp; Grão · Cardápio</title>
+
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400;500;600&family=Lora:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+:root{
+--bg:#F1E8DA;
+--paper:#F8F1E6;
+--ink:#2E2118;
+--muted:#6F5A4A;
+--cocoa:#5B3D2B;
+--mocha:#8B6A4F;
+--line:#DACAB2;
+--focus:#8B6A4F;
+--err:#9A3B2A;
+color-scheme:light
+}
+
+@media (prefers-color-scheme:dark){
+:root{
+--bg:#1F1612;
+--paper:#2A1F19;
+--ink:#F3E8D8;
+--muted:#BBA58C;
+--cocoa:#E3C7A2;
+--mocha:#C9A77F;
+--line:#45352A;
+--focus:#E3C7A2;
+--err:#E7907E;
+color-scheme:dark
+}
+}
+
+*{box-sizing:border-box}
+[hidden]{display:none !important}
+
+body{
+margin:0;
+background:var(--bg);
+color:var(--ink);
+font:400 17px/1.7 Lora,Georgia,serif
+}
+
+h1,h2,h3,.logo,.cart-btn,.add,.chip,.price,.primary,.cartbar button,.assina,.tag{
+font-family:Fraunces,Georgia,serif
+}
+
+h1{
+font-size:clamp(2.5rem,6.5vw,4.4rem);
+font-weight:500;
+line-height:1.06;
+letter-spacing:-.02em;
+margin:0 0 .4em
+}
+
+h2{
+font-size:clamp(1.8rem,4vw,2.5rem);
+font-weight:500;
+line-height:1.15;
+margin:0 0 .6em
+}
+
+h3{font-size:1.35rem;font-weight:500;margin:0 0 .4em}
+p{margin:0 0 1.1em}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
+
+.wrap{max-width:1000px;margin:0 auto;padding:0 22px}
+.narrow{max-width:680px}
+.muted{color:var(--muted)}
+.note{font-size:.88rem;color:var(--muted)}
+.lead{font-size:1.22rem;line-height:1.75;font-style:italic}
+
+header{background:var(--bg);border-bottom:1px solid var(--line)}
+
+.bar{
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:16px;
+height:72px
+}
+
+.logo{font-size:1.45rem;font-weight:600;text-decoration:none}
+.links{display:flex;gap:24px}
+
+.links a{
+text-decoration:none;
+color:var(--muted);
+padding:6px 0
+}
+
+.links a:hover{color:var(--ink)}
+.links a.on{
+color:var(--ink);
+box-shadow:inset 0 -2px 0 var(--mocha)
+}
+
+.cart-btn{
+background:var(--cocoa);
+color:var(--bg);
+border:0;
+border-radius:999px;
+padding:10px 18px;
+font-size:1rem;
+font-weight:500;
+cursor:pointer;
+white-space:nowrap
+}
+
+.badge{
+display:inline-block;
+min-width:24px;
+margin-left:6px;
+padding:0 6px;
+border-radius:999px;
+background:var(--bg);
+color:var(--ink);
+font-size:.85rem;
+text-align:center
+}
+
+@media (max-width:600px){
+.bar{flex-wrap:wrap;height:auto;padding:14px 0;row-gap:12px}
+.logo{width:100%}
+.cart-btn{margin-left:auto}
+.links{order:3;width:100%;gap:28px}
+}
+
+.xadrez{
+height:14px;
+background:conic-gradient(var(--cocoa) 25%,var(--bg) 0 50%,var(--cocoa) 0 75%,var(--bg) 0) 0 0/14px 14px;
+opacity:.85
+}
+
+.bean{
+display:inline-block;
+position:relative;
+width:18px;
+height:25px;
+border-radius:50%;
+background:linear-gradient(160deg,var(--mocha),var(--cocoa));
+transform:rotate(var(--r,0deg))
+}
+
+.bean::after{
+content:"";
+position:absolute;
+left:50%;
+top:16%;
+bottom:16%;
+width:2px;
+margin-left:-1px;
+border-radius:2px;
+background:var(--bg);
+opacity:.7
+}
+
+.beans{
+display:flex;
+justify-content:center;
+gap:12px;
+margin-bottom:20px
+}
+
+main{padding-bottom:120px}
+
+.intro{
+margin:48px auto 0;
+padding:52px 32px 44px;
+text-align:center;
+background:var(--paper);
+box-shadow:inset 0 0 0 6px var(--paper),inset 0 0 0 7px var(--mocha)
+}
+
+/* IMAGEM GRANDE DENTRO DO QUADRADO */
+.imagem-cardapio{
+width:100%;
+height:260px;
+margin:0 auto 24px;
+overflow:hidden;
+border-radius:5px;
+background:var(--bg)
+}
+
+.imagem-cardapio img{
+width:100%;
+height:100%;
+object-fit:cover;
+display:block
+}
+
+.chips{
+position:sticky;
+top:0;
+z-index:6;
+background:var(--bg);
+border-bottom:1px solid var(--line)
+}
+
+.chips-in{
+display:flex;
+gap:10px;
+overflow-x:auto;
+padding-top:14px;
+padding-bottom:14px
+}
+
+.chip{
+flex:none;
+background:transparent;
+border:1px solid var(--line);
+border-radius:999px;
+padding:8px 18px;
+font-size:1rem;
+color:var(--ink);
+cursor:pointer
+}
+
+.chip:hover{border-color:var(--mocha)}
+.chip.on{background:var(--cocoa);color:var(--bg);border-color:var(--cocoa)}
+
+.cat{scroll-margin-top:76px;padding-top:56px}
+
+.cat h2::before{
+content:"";
+display:inline-block;
+width:14px;
+height:19px;
+border-radius:50%;
+margin-right:12px;
+vertical-align:-2px;
+background:linear-gradient(90deg,transparent 44%,var(--bg) 44% 56%,transparent 56%),linear-gradient(160deg,var(--mocha),var(--cocoa))
+}
+
+.cat h2::after{
+content:"";
+display:block;
+width:56px;
+height:1px;
+background:var(--mocha);
+margin:14px 0 18px;
+opacity:.7
+}
+
+.cat > p{
+color:var(--muted);
+margin-bottom:10px;
+font-style:italic
+}
+
+.item{
+display:flex;
+gap:20px;
+align-items:center;
+justify-content:space-between;
+padding:22px 0;
+border-bottom:1px solid var(--line)
+}
+
+.item:hover .ico{transform:scale(1.05)}
+
+.ico{
+width:84px;
+height:84px;
+flex:none;
+border-radius:50% 50% 14px 14px;
+overflow:hidden;
+background:var(--paper);
+box-shadow:0 0 0 1px var(--line);
+transition:transform .4s ease
+}
+
+.ico img{
+width:100%;
+height:100%;
+object-fit:cover;
+display:block
+}
+
+.txt{flex:1;min-width:0}
+
+.txt strong{
+font-family:Fraunces,Georgia,serif;
+font-weight:500;
+font-size:1.22rem
+}
+
+.txt small{
+display:block;
+color:var(--muted);
+font-size:.96rem;
+line-height:1.5;
+margin-top:2px
+}
+
+.tag{
+display:inline-block;
+margin-left:10px;
+font-size:.78rem;
+color:var(--cocoa);
+border:1px solid var(--mocha);
+border-radius:999px;
+padding:0 9px
+}
+
+.side{
+display:flex;
+flex-direction:column;
+align-items:flex-end;
+gap:10px
+}
+
+.price{font-size:1.12rem;white-space:nowrap}
+
+.add{
+background:none;
+border:1px solid var(--cocoa);
+color:var(--cocoa);
+border-radius:999px;
+padding:7px 18px;
+font-size:.98rem;
+cursor:pointer;
+white-space:nowrap
+}
+
+.add:hover{background:var(--cocoa);color:var(--bg)}
+
+@media (max-width:600px){
+.ico{width:72px;height:72px}
+.item{gap:14px}
+.intro{padding:38px 22px 32px}
+.imagem-cardapio{height:190px}
+}
+
+.cartbar{
+position:fixed;
+left:0;
+right:0;
+bottom:0;
+z-index:8;
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:12px;
+background:var(--cocoa);
+color:var(--bg);
+padding:14px 22px
+}
+
+.cartbar button{
+background:var(--bg);
+color:var(--cocoa);
+border:0;
+border-radius:999px;
+padding:10px 20px;
+font-size:1rem;
+font-weight:500;
+cursor:pointer
+}
+
+
+.assina{
+font-style:italic;
+font-size:1.12rem;
+color:var(--muted);
+margin-top:6px
+}
+
+.scrim{
+position:fixed;
+inset:0;
+background:rgba(20,12,8,.45);
+opacity:0;
+pointer-events:none;
+transition:opacity .25s
+}
+
+.open .scrim{opacity:1;pointer-events:auto}
+
+.drawer{
+position:fixed;
+top:0;
+right:0;
+bottom:0;
+width:min(420px,100%);
+background:var(--paper);
+transform:translateX(100%);
+transition:transform .3s ease;
+display:flex;
+flex-direction:column
+}
+
+.open .drawer{transform:none}
+
+.drawer-head{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:18px 22px;
+border-bottom:1px solid var(--line)
+}
+
+.drawer-body{flex:1;overflow:auto;padding:4px 22px}
+.drawer-foot{padding:18px 22px;border-top:1px solid var(--line)}
+
+.line{
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:12px;
+padding:12px 0;
+border-bottom:1px solid var(--line)
+}
+
+.line.sem{border-bottom:0}
+.qty{display:flex;align-items:center;gap:8px}
+.qty span{min-width:20px;text-align:center}
+
+.ghost{
+background:none;
+border:0;
+color:var(--muted);
+cursor:pointer;
+font:inherit;
+padding:6px 8px
+}
+
+.qty .ghost{
+color:var(--ink);
+font-size:1.1rem;
+padding:2px 11px;
+border:1px solid var(--line);
+border-radius:999px
+}
+
+.primary{
+display:block;
+width:100%;
+background:var(--cocoa);
+color:var(--bg);
+border:0;
+border-radius:14px;
+padding:14px;
+font-size:1rem;
+font-weight:500;
+text-align:center;
+cursor:pointer;
+text-decoration:none
+}
+
+.primary:disabled{opacity:.45;cursor:default}
+.link-btn{display:inline-block;width:auto;padding:12px 22px}
+
+label{
+display:block;
+font-size:.92rem;
+color:var(--muted);
+margin-top:10px
+}
+
+input,select{
+display:block;
+width:100%;
+padding:11px 12px;
+margin:4px 0;
+border:1px solid var(--line);
+border-radius:10px;
+background:var(--bg);
+color:var(--ink);
+font:inherit
+}
+
+.check{
+display:flex;
+gap:8px;
+align-items:flex-start;
+margin-top:16px
+}
+
+.check input{width:auto;margin:5px 0 0}
+.vazia{text-align:center;padding:40px 0 20px}
+
+.xic{
+width:72px;
+height:72px;
+color:var(--mocha);
+display:block;
+margin:0 auto 14px
+}
+
+.confirma{padding-top:12px}
+.hidden{display:none !important}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="café.html">Canela &amp; Grão</a>
+
+    <nav class="links">
+      <a href="Principal.html">Início</a>
+      <a href="#menu" class="on">Cardápio</a>
+    </nav>
+
+    <button class="cart-btn" id="abrir" type="button">
+      Sacolinha <span class="badge" id="contagem">0</span>
+    </button>
+  </div>
+</header>
+
+<div class="xadrez"></div>
+
+<main>
+
+  <div class="wrap narrow intro">
+
+    <div class="beans">
+      <span class="bean" style="--r:-12deg"></span>
+      <span class="bean" style="--r:10deg"></span>
+      <span class="bean" style="--r:-4deg"></span>
+    </div>
+
+    <!-- IMAGEM NO LUGAR DO TÍTULO -->
+    <div class="imagem-cardapio">
+      <img src="dentro.jpg" alt="Canela & Grão - cafeteria">
+    </div>
+
+    <p class="lead muted">
+      Tudo feito no dia, com calma. Toque em Adicionar para colocar na sacolinha e finalize quando quiser.
+    </p>
+
+  </div>
+
+  <nav class="chips" aria-label="Categorias">
+    <div class="wrap chips-in" id="chips"></div>
+  </nav>
+
+  <div class="wrap narrow" id="menu"></div>
+
+</main>
+
+<div class="xadrez"></div>
+
+<div class="cartbar" id="cartbar" hidden>
+  <span id="cb-txt"></span>
+  <button id="cb-abrir" type="button">Ver sacolinha</button>
+</div>
+
+<div class="scrim" id="scrim"></div>
+
+<aside class="drawer" aria-label="Sacolinha">
+
+  <div class="drawer-head">
+    <h3>Sua sacolinha</h3>
+    <button class="ghost" id="fechar" type="button">Fechar</button>
+  </div>
+
+  <div class="drawer-body" id="corpo"></div>
+  <div class="drawer-foot" id="rodape"></div>
+
+</aside>
+
+<script>
+
+// WhatsApp da cafeteria
+var WHATS = '5547992269415';
+
+// Fotos na pasta "fotos", ao lado deste arquivo
+var FOTO = {
+  esp: 'espresso.jpg',
+  cap: 'cappuccino.jpg',
+  lat: 'latte-baunilha.jpg',
+  moc: 'mocha.jpg',
+  coa: 'cafe-coado.jpg',
+  cold: 'cold-brew.jpg',
+  choc: 'chocolate-quente.jpg',
+  pes: 'cha-pessego.jpg',
+  lar: 'suco-laranja.jpg',
+  hib: 'cha-hibisco.jpg',
+  cen: 'bolo-cenoura.jpg',
+  mil: 'bolo-milho.jpg',
+  lim: 'torta-limao.jpg',
+  cheese: 'cheesecake-goiabada.jpg',
+  bro: 'brownie.jpg',
+  pao: 'cpao-de-queijo.jpg',
+  cox: 'coxinha.jpg',
+  emp: 'empada.jpg',
+  cro: 'croissant.jpg'
+};
+
+var MENU = [
+
+  {
+    id:'cafes',
+    titulo:'Cafés',
+    intro:'Passados na hora ou batidos com leite, do jeito que você gosta.',
+    itens:[
+      {k:'esp',nome:'Espresso',desc:'Dose curta e intensa, com notas de chocolate e caramelo',preco:6},
+      {k:'cap',nome:'Cappuccino',desc:'Espresso com leite vaporizado e canela por cima',preco:10,tag:'Mais pedido'},
+      {k:'lat',nome:'Latte de baunilha',desc:'Leite cremoso com xarope de baunilha feito na casa',preco:11},
+      {k:'moc',nome:'Mocha',desc:'Espresso, chocolate meio amargo e leite, sem pressa',preco:12},
+      {k:'coa',nome:'Café coado',desc:'Passado na hora, como a avó fazia',preco:7},
+      {k:'cold',nome:'Cold brew',desc:'Infusionado por 18 horas, servido gelado e suave',preco:12}
+    ]
+  },
+
+  {
+    id:'bebidas',
+    titulo:'Bebidas sem café',
+    intro:'Para quem quer outro sabor, ou para acompanhar o bolo.',
+    itens:[
+      {k:'choc',nome:'Chocolate quente',desc:'Feito com chocolate de verdade, cremoso e na medida',preco:11},
+      {k:'pes',nome:'Chá gelado de pêssego',desc:'Doce na medida, com rodelas de pêssego',preco:8},
+      {k:'lar',nome:'Suco de laranja',desc:'Espremido na hora, sem açúcar extra',preco:9},
+      {k:'hib',nome:'Chá de hibisco quente',desc:'Sem cafeína, bom para o fim da tarde',preco:8}
+    ]
+  },
+
+  {
+    id:'bolos',
+    titulo:'Bolos e tortas',
+    intro:'Feitos de manhã cedo. Fatias generosas, para dividir ou não.',
+    itens:[
+      {k:'cen',nome:'Bolo de cenoura',desc:'Com cobertura de chocolate meio amargo',preco:12,tag:'Mais pedido'},
+      {k:'mil',nome:'Bolo de milho',desc:'Fatia macia e úmida, feita de manhã',preco:10},
+      {k:'lim',nome:'Torta de limão',desc:'Base crocante e merengue dourado',preco:13},
+      {k:'cheese',nome:'Cheesecake de goiabada',desc:'Queijo cremoso com goiabada por cima',preco:14},
+      {k:'bro',nome:'Brownie',desc:'Com castanhas, para dividir ou não',preco:9}
+    ]
+  },
+
+  {
+    id:'salgados',
+    titulo:'Salgados',
+    intro:'Quentinhos, feitos no dia. Ótimos para o lanche da tarde.',
+    itens:[
+      {k:'pao',nome:'Pão de queijo',desc:'Porção com 4 unidades, sai quentinho',preco:7},
+      {k:'cox',nome:'Coxinha de frango',desc:'Massa de batata e recheio cremoso',preco:8},
+      {k:'emp',nome:'Empada de frango',desc:'Massa crocante e recheio caseiro',preco:9},
+      {k:'cro',nome:'Croissant de presunto e queijo',desc:'Amanteigado, aquecido na hora',preco:14}
+    ]
+  }
+
+];
+
+var ITENS = {};
+
+MENU.forEach(function(cat){
+  cat.itens.forEach(function(it){
+    ITENS[it.k] = {nome:it.nome,preco:it.preco};
+  });
+});
+
+var cart = {};
+var view = 'cart';
+
+function $(id){
+  return document.getElementById(id);
+}
+
+function brl(v){
+  return 'R$ ' + v.toFixed(2).replace('.',',');
+}
+
+function chaves(){
+  return Object.keys(cart).filter(function(k){
+    return cart[k] > 0;
+  });
+}
+
+function total(){
+  return chaves().reduce(function(s,k){
+    return s + ITENS[k].preco * cart[k];
+  },0);
+}
+
+function qtdTotal(){
+  return chaves().reduce(function(s,k){
+    return s + cart[k];
+  },0);
+}
+
+function campo(nome){
+  return $('form').elements[nome].value.trim();
+}
+
+function comLimite(promessa,ms){
+  return Promise.race([
+    promessa,
+    new Promise(function(_,rejeita){
+      setTimeout(function(){
+        rejeita(new Error('demorou'));
+      },ms);
+    })
+  ]);
+}
+
+// Banco de dados
+var dbReady = (window.claude && window.claude.use)
+  ? window.claude.use('db').catch(function(){return null;})
+  : Promise.resolve(null);
+
+
+// Montar cardápio
+function montaMenu(){
+
+  var chips = '';
+  var menu = '';
+
+  MENU.forEach(function(cat){
+
+    chips += '<button class="chip" type="button" data-cat="' + cat.id + '">' + cat.titulo + '</button>';
+
+    menu += '<section class="cat" id="c-' + cat.id + '">';
+    menu += '<h2>' + cat.titulo + '</h2>';
+    menu += '<p>' + cat.intro + '</p>';
+
+    cat.itens.forEach(function(it){
+
+      menu += '<div class="item">' +
+
+        '<div class="ico">' +
+        '<img src="' + FOTO[it.k] + '" alt="' + it.nome + '" loading="lazy">' +
+        '</div>' +
+
+        '<div class="txt">' +
+        '<strong>' + it.nome + '</strong>' +
+        (it.tag ? ' <span class="tag">' + it.tag + '</span>' : '') +
+        '<small>' + it.desc + '</small>' +
+        '</div>' +
+
+        '<div class="side">' +
+        '<span class="price">' + brl(it.preco) + '</span>' +
+        '<button class="add" type="button" data-id="' + it.k + '">Adicionar</button>' +
+        '</div>' +
+
+        '</div>';
+
+    });
+
+    menu += '</section>';
+
+  });
+
+  $('chips').innerHTML = chips;
+  $('menu').innerHTML = menu;
+}
+
+montaMenu();
+
+
+// Navegação das categorias
+$('chips').addEventListener('click',function(e){
+
+  var b = e.target.closest('.chip');
+
+  if(b){
+    $('c-' + b.getAttribute('data-cat')).scrollIntoView({
+      behavior:'smooth',
+      block:'start'
+    });
+  }
+
+});
+
+
+// Adicionar produtos
+$('menu').addEventListener('click',function(e){
+
+  var b = e.target.closest('.add');
+  if(!b)return;
+
+  var k = b.getAttribute('data-id');
+
+  cart[k] = (cart[k] || 0) + 1;
+
+  atualiza();
+
+  b.textContent = 'Adicionado ✓';
+
+  setTimeout(function(){
+    b.textContent = 'Adicionar';
+  },900);
+
+});
+
+
+// Identificar categoria visível
+var observer = new IntersectionObserver(function(entradas){
+
+  entradas.forEach(function(en){
+
+    if(!en.isIntersecting)return;
+
+    var id = en.target.id.slice(2);
+
+    document.querySelectorAll('.chip').forEach(function(c){
+
+      c.classList.toggle(
+        'on',
+        c.getAttribute('data-cat') === id
+      );
+
+    });
+
+  });
+
+},{rootMargin:'-40% 0px -55% 0px'});
+
+document.querySelectorAll('.cat').forEach(function(s){
+  observer.observe(s);
+});
+
+
+// Sacolinha
+function atualiza(){
+
+  $('contagem').textContent = qtdTotal();
+
+  if(view === 'cart'){
+    renderCart();
+  }
+
+  atualizaBarra();
+
+}
+
+function atualizaBarra(){
+
+  var n = qtdTotal();
+
+  $('cartbar').hidden = !(
+    n > 0 && !document.body.classList.contains('open')
+  );
+
+  $('cb-txt').textContent =
+    n + (n === 1 ? ' item' : ' itens') + ', ' + brl(total());
+
+}
+
+function renderCart(){
+
+  var ks = chaves();
+  var corpo = '';
+
+  if(ks.length){
+
+    ks.forEach(function(k){
+
+      corpo +=
+        '<div class="line">' +
+
+        '<div>' +
+        '<strong>' + ITENS[k].nome + '</strong><br>' +
+        '<small class="note">' + brl(ITENS[k].preco) + '</small>' +
+        '</div>' +
+
+        '<div class="qty">' +
+        '<button class="ghost" type="button" data-dec="' + k + '" aria-label="Diminuir">−</button>' +
+        '<span>' + cart[k] + '</span>' +
+        '<button class="ghost" type="button" data-inc="' + k + '" aria-label="Aumentar">+</button>' +
+        '</div>' +
+
+        '</div>';
+
+    });
+
+  }else{
+
+    corpo =
+      '<div class="vazia">' +
+
+      '<svg class="xic" viewBox="0 0 48 48">' +
+      '<ellipse cx="22" cy="41" rx="15" ry="3.5" fill="currentColor" opacity=".3"/>' +
+      '<path d="M9 19h24v11a11 11 0 0 1-11 11h-2A11 11 0 0 1 9 30z" fill="currentColor"/>' +
+      '<path d="M33 23h3a5 5 0 0 1 0 10h-4" fill="none" stroke="currentColor" stroke-width="2.6"/>' +
+      '</svg>' +
+
+      '<p class="muted">Sua sacolinha está vazia.<br>Escolha algo no cardápio.</p>' +
+      '</div>';
+
+  }
+
+  $('corpo').innerHTML = corpo;
+
+  $('rodape').innerHTML =
+    '<div class="line sem"><strong>Total</strong><strong>' + brl(total()) + '</strong></div>' +
+    '<button class="primary" id="ir" type="button"' +
+    (ks.length ? '' : ' disabled') +
+    '>Finalizar compra</button>';
+
+}
+
+
+// Alterar quantidade
+$('corpo').addEventListener('click',function(e){
+
+  var t = e.target;
+
+  var inc = t.getAttribute('data-inc');
+  var dec = t.getAttribute('data-dec');
+
+  if(inc){
+    cart[inc] += 1;
+    atualiza();
+  }
+
+  if(dec){
+    cart[dec] -= 1;
+
+    if(cart[dec] <= 0){
+      delete cart[dec];
+    }
+
+    atualiza();
+  }
+
+});
+
+
+// Entrega
+$('corpo').addEventListener('change',function(e){
+
+  if(e.target.name === 'entrega'){
+    $('campoEnd').classList.toggle(
+      'hidden',
+      e.target.value !== 'entrega'
+    );
+  }
+
+});
+
+
+// Finalização
+function mostraCheckout(){
+
+  view = 'checkout';
+
+  $('corpo').innerHTML =
+
+    '<form id="form" novalidate>' +
+
+    '<label>Nome<input name="nome" autocomplete="name"></label>' +
+
+    '<label>WhatsApp<input name="tel" inputmode="tel" placeholder="(47) 99999-9999"></label>' +
+
+    '<label>E-mail (opcional)<input name="email" type="email" autocomplete="email"></label>' +
+
+    '<label>Como prefere receber?' +
+    '<select name="entrega">' +
+    '<option value="retirada">Retirar na cafeteria</option>' +
+    '<option value="entrega">Entrega no endereço</option>' +
+    '</select></label>' +
+
+    '<label id="campoEnd" class="hidden">Endereço<input name="endereco" autocomplete="street-address"></label>' +
+
+    '<label>Pagamento' +
+    '<select name="pag">' +
+    '<option>Pix</option>' +
+    '<option>Cartão na retirada</option>' +
+    '<option>Dinheiro</option>' +
+    '</select></label>' +
+
+    '<label class="check">' +
+    '<input type="checkbox" name="ok">' +
+    '<span>Concordo que meus dados sejam usados só para este pedido.</span>' +
+    '</label>' +
+
+    '<p id="erro" class="note" style="color:var(--err);margin-top:10px"></p>' +
+
+    '</form>';
+
+  $('rodape').innerHTML =
+
+    '<div class="line sem"><strong>Total</strong><strong>' + brl(total()) + '</strong></div>' +
+
+    '<button class="primary" id="confirmar" type="button">Confirmar pedido</button>' +
+
+    '<button class="ghost" id="voltar" type="button" style="width:100%;margin-top:8px">Voltar à sacolinha</button>';
+
+}
+
+
+$('rodape').addEventListener('click',function(e){
+
+  var id = e.target.id;
+
+  if(id === 'ir'){
+    mostraCheckout();
+  }
+
+  else if(id === 'voltar'){
+    view = 'cart';
+    renderCart();
+  }
+
+  else if(id === 'confirmar'){
+    confirmar();
+  }
+
+  else if(id === 'fechar2'){
+    fechar();
+  }
+
+});
+
+
+async function confirmar(){
+
+  var erro = $('erro');
+  erro.textContent = '';
+
+  var nome = campo('nome');
+  var tel = campo('tel');
+  var email = campo('email');
+
+  var entrega = $('form').elements['entrega'].value;
+  var endereco = campo('endereco');
+  var pag = $('form').elements['pag'].value;
+  var ok = $('form').elements['ok'].checked;
+
+  if(!nome || !tel || !ok){
+    erro.textContent = 'Preencha nome e WhatsApp, e confirme o uso dos dados.';
+    return;
+  }
+
+  if(entrega === 'entrega' && !endereco){
+    erro.textContent = 'Informe o endereço para entrega.';
+    return;
+  }
+
+  var botao = $('confirmar');
+
+  botao.disabled = true;
+  botao.textContent = 'Enviando…';
+
+  var id = 'P' + Date.now().toString(36).toUpperCase();
+
+  var itens = chaves().map(function(k){
+
+    return {
+      produto:ITENS[k].nome,
+      qtd:cart[k],
+      precoUnit:ITENS[k].preco
+    };
+
+  });
+
+  var pedido = {
+
+    id:id,
+    criadoEm:new Date().toISOString(),
+    status:'novo',
+    total:total(),
+    itens:itens,
+
+    cliente:{
+      nome:nome,
+      telefone:tel,
+      email:email,
+      entrega:entrega,
+      endereco:endereco,
+      pagamento:pag
+    }
+
+  };
+
+  var salvo = false;
+
+  try{
+
+    var db = await comLimite(dbReady,10000);
+
+    if(db){
+
+      await comLimite(
+        db.collection('pedidos').doc(id).set(pedido),
+        10000
+      );
+
+      salvo = true;
+
+    }
+
+  }catch(err){
+    salvo = false;
+  }
+
+  var linhas = itens.map(function(i){
+    return i.qtd + 'x ' + i.produto;
+  }).join(', ');
+
+  var texto =
+    'Olá! Meu pedido é ' + id + ': ' +
+    linhas + '. Total ' + brl(pedido.total) + '.';
+
+  var wa =
+    'https://wa.me/' + WHATS + '?text=' +
+    encodeURIComponent(texto);
+
+  if(salvo){
+
+    $('corpo').innerHTML =
+      '<div class="confirma">' +
+      '<h3>Pedido registrado</h3>' +
+      '<p>Seu pedido <strong>' + id + '</strong> foi registrado. Guarde este número.</p>' +
+      '<p>Obrigado pela preferência!</p>' +
+      '</div>';
+
+    Object.keys(cart).forEach(function(k){
+      delete cart[k];
+    });
+
+  }else{
+
+    $('corpo').innerHTML =
+      '<div class="confirma">' +
+      '<h3>Quase lá</h3>' +
+      '<p>Seu pedido <strong>' + id + '</strong> está montado. Envie-o pelo WhatsApp da cafeteria para confirmar.</p>' +
+      '<p><a class="primary link-btn" href="' + wa + '" target="_blank" rel="noopener">Abrir WhatsApp</a></p>' +
+      '</div>';
+
+  }
+
+  view = 'done';
+
+  $('contagem').textContent = qtdTotal();
+
+  atualizaBarra();
+
+  $('rodape').innerHTML =
+    '<button class="primary" id="fechar2" type="button">Voltar ao cardápio</button>';
+
+}
+
+
+// Abrir e fechar sacolinha
+function abrir(){
+
+  view = 'cart';
+
+  renderCart();
+
+  document.body.classList.add('open');
+
+  atualizaBarra();
+
+}
+
+function fechar(){
+
+  document.body.classList.remove('open');
+
+  atualizaBarra();
+
+}
+
+$('abrir').addEventListener('click',abrir);
+$('cb-abrir').addEventListener('click',abrir);
+$('fechar').addEventListener('click',fechar);
+$('scrim').addEventListener('click',fechar);
+
+document.addEventListener('keydown',function(e){
+
+  if(e.key === 'Escape'){
+    fechar();
+  }
+
+});
+
+</script>
+
+</body>
+</html>

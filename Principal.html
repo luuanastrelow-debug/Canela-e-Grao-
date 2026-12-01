@@ -1,0 +1,506 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Canela &amp; Grão · Início</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400;500;600&family=Lora:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+
+:root{
+--bg:#F1E8DA;
+--paper:#F8F1E6;
+--ink:#2E2118;
+--muted:#6F5A4A;
+--cocoa:#5B3D2B;
+--mocha:#8B6A4F;
+--line:#DACAB2;
+--focus:#8B6A4F;
+color-scheme:light;
+}
+
+@media (prefers-color-scheme:dark){
+:root{
+--bg:#1F1612;
+--paper:#2A1F19;
+--ink:#F3E8D8;
+--muted:#BBA58C;
+--cocoa:#E3C7A2;
+--mocha:#C9A77F;
+--line:#45352A;
+--focus:#E3C7A2;
+color-scheme:dark;
+}
+}
+
+*{
+box-sizing:border-box;
+}
+
+body{
+margin:0;
+background:var(--bg);
+color:var(--ink);
+font:400 17px/1.7 Lora,Georgia,serif;
+}
+
+h1,h2,.logo,.btn,.btn-2,.pull,.slogan,.assina{
+font-family:Fraunces,Georgia,serif;
+}
+
+h1{
+font-size:clamp(2.2rem,5.5vw,3.6rem);
+font-weight:500;
+line-height:1.08;
+letter-spacing:-.02em;
+margin:0 0 .4em;
+}
+
+h2{
+font-size:clamp(1.8rem,4vw,2.5rem);
+font-weight:500;
+line-height:1.15;
+margin:0 0 .6em;
+}
+
+p{
+margin:0 0 1.1em;
+}
+
+a{
+color:inherit;
+}
+
+:focus-visible{
+outline:2px solid var(--focus);
+outline-offset:3px;
+}
+
+.wrap{
+max-width:1000px;
+margin:0 auto;
+padding:0 22px;
+}
+
+.narrow{
+max-width:680px;
+}
+
+.header-logo{
+height:52px;
+width:auto;
+display:block;
+}
+
+header{
+background:var(--bg);
+border-bottom:1px solid var(--line);
+}
+
+.bar{
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:16px;
+height:72px;
+}
+
+.logo{
+font-size:1.45rem;
+font-weight:600;
+text-decoration:none;
+}
+
+.links{
+display:flex;
+gap:24px;
+}
+
+.links a{
+text-decoration:none;
+color:var(--muted);
+padding:6px 0;
+}
+
+.links a:hover{
+color:var(--ink);
+}
+
+.links a.on{
+color:var(--ink);
+box-shadow:inset 0 -2px 0 var(--mocha);
+}
+
+@media (max-width:600px){
+.bar{
+flex-wrap:wrap;
+height:auto;
+padding:14px 0;
+row-gap:12px;
+}
+
+.logo{
+width:100%;
+}
+
+.links{
+width:100%;
+gap:28px;
+}
+}
+
+/* DESTAQUE PRINCIPAL */
+
+.band{
+position:relative;
+overflow:hidden;
+background-color:var(--cocoa);
+background-image:
+repeating-linear-gradient(90deg,rgba(255,255,255,.06) 0 26px,transparent 26px 52px),
+repeating-linear-gradient(0deg,rgba(255,255,255,.06) 0 26px,transparent 26px 52px);
+color:var(--bg);
+padding:88px 0 96px;
+box-shadow:inset 0 0 0 14px var(--cocoa),inset 0 0 0 15px rgba(255,255,255,.18);
+}
+
+.band p{
+font-size:1.18rem;
+max-width:50ch;
+opacity:.93;
+}
+
+/* LOGO À ESQUERDA E TEXTO À DIREITA */
+
+.hero-layout{
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:55px;
+}
+
+.hero-logo{
+display:block;
+width:min(340px,40%);
+height:auto;
+border-radius:24px;
+margin:0;
+flex-shrink:0;
+box-shadow:0 22px 44px -24px rgba(0,0,0,.6);
+}
+
+.hero-text{
+flex:1;
+}
+
+.hero-text h1{
+margin-bottom:22px;
+}
+
+.hero-text p{
+max-width:50ch;
+}
+
+@media(max-width:700px){
+
+.hero-layout{
+flex-direction:column;
+text-align:center;
+gap:30px;
+}
+
+.hero-logo{
+width:min(280px,85%);
+}
+
+.hero-text p{
+margin-left:auto;
+margin-right:auto;
+}
+
+}
+
+/* ELEMENTOS DECORATIVOS */
+
+.slogan{
+font-style:italic;
+font-size:1.2rem;
+color:var(--muted);
+margin:0 0 .6em;
+}
+
+.btn,.btn-2{
+display:inline-block;
+text-decoration:none;
+font-size:1.02rem;
+font-weight:500;
+}
+
+.btn{
+background:var(--bg);
+color:var(--cocoa);
+border-radius:999px;
+padding:14px 26px;
+}
+
+.band .btn-2{
+color:var(--bg);
+padding:14px 8px;
+margin-left:8px;
+text-decoration:underline;
+text-underline-offset:6px;
+}
+
+.xadrez{
+height:14px;
+background:conic-gradient(var(--cocoa) 25%,var(--bg) 0 50%,var(--cocoa) 0 75%,var(--bg) 0) 0 0/14px 14px;
+opacity:.85;
+}
+
+.bean{
+display:inline-block;
+position:relative;
+width:18px;
+height:25px;
+border-radius:50%;
+background:linear-gradient(160deg,var(--mocha),var(--cocoa));
+transform:rotate(var(--r,0deg));
+flex:none;
+}
+
+.bean::after{
+content:"";
+position:absolute;
+left:50%;
+top:16%;
+bottom:16%;
+width:2px;
+margin-left:-1px;
+border-radius:2px;
+background:var(--bg);
+opacity:.7;
+}
+
+.beans{
+display:flex;
+gap:12px;
+margin-bottom:20px;
+}
+
+.band .bean{
+background:linear-gradient(160deg,#E2C7A0,#B08D65);
+}
+
+.band .bean::after{
+background:var(--cocoa);
+}
+
+/* HISTÓRIA */
+
+.sec{
+padding:96px 0;
+border-bottom:1px solid var(--line);
+}
+
+.two{
+display:grid;
+gap:28px;
+}
+
+@media(min-width:800px){
+.two{
+grid-template-columns:5fr 6fr;
+gap:72px;
+align-items:start;
+}
+}
+
+.two > div:last-child > p:first-child::first-letter{
+float:left;
+font-family:Fraunces,Georgia,serif;
+font-size:3.6em;
+line-height:.8;
+margin:.08em .12em 0 0;
+color:var(--cocoa);
+}
+
+.pull{
+margin:8px 0 30px;
+font-style:italic;
+font-size:1.6rem;
+line-height:1.35;
+color:var(--cocoa);
+}
+
+.pull::before{
+content:"";
+display:block;
+width:56px;
+height:1px;
+background:var(--mocha);
+margin-bottom:18px;
+}
+
+.assina{
+font-style:italic;
+font-size:1.12rem;
+color:var(--muted);
+margin-top:6px;
+}
+
+/* RODAPÉ */
+
+footer{
+background:var(--paper);
+padding:48px 0 56px;
+color:var(--muted);
+font-size:.95rem;
+}
+
+footer .logo{
+color:var(--ink);
+display:inline-block;
+margin-bottom:6px;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="wrap bar">
+
+<a href="inicio.html" class="logo"
+alt="Canela & Grão Cafeteria"
+class="header-logo">
+</a>
+
+<nav class="links">
+<a href="inicio.html" class="on">Início</a>
+<a href="inicio café.html">Onde fica</a>
+
+</nav>
+
+</div>
+</header>
+
+<div class="xadrez"></div>
+
+<main>
+
+<!-- DESTAQUE PRINCIPAL -->
+
+<section class="band">
+
+<div class="wrap hero-layout">
+
+<img
+class="hero-logo"
+src="logo.jpg"
+alt="Canela & Grão Cafeteria"
+onerror="this.style.display='none'">
+
+<div class="hero-text">
+
+<h1>
+Um lugar para desacelerar, no coração de Jaraguá do Sul.
+</h1>
+
+<p>
+Mesas de madeira, luz amarela e cheiro de bolo saindo do forno. A Canela &amp; Grão é uma cafeteria pequena, feita para você ficar.
+</p>
+
+<p>
+<a class="btn" href="CARDAPIO.html">Ver cardápio</a>
+<a class="btn-2" href="#historia">Nossa história</a>
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- HISTÓRIA -->
+
+<section class="sec" id="historia">
+
+<div class="wrap two">
+
+<div>
+
+<div class="beans" aria-hidden="true">
+<span class="bean"></span>
+<span class="bean" style="--r:-18deg"></span>
+<span class="bean" style="--r:16deg"></span>
+</div>
+
+<h2>Por que abrimos a Canela &amp; Grão</h2>
+
+</div>
+
+<div>
+
+<p>
+Bianca, João Miguel e Luana cresceram atrás do balcão da padaria dos avós, no Centro de Jaraguá do Sul. Aprenderam cedo que um bolo bom leva tempo, que o café precisa ser passado na hora e que a cidade inteira se encontra de manhã, antes do trabalho.
+</p>
+
+<p>
+Depois de anos num escritório, sentiam falta de um lugar onde pudessem conversar sem pressa, ler um livro ou só olhar a rua pela janela. Não encontravam. Então decidiram criar o lugar que procuravam.
+</p>
+
+<blockquote class="pull">
+Um bolo bom leva tempo.
+</blockquote>
+
+<p>
+O nome junta a canela das receitas da avó com o grão que escolhemos com cuidado. Os bolos são feitos de manhã cedo, o café é moído na hora e as receitas não mudam só porque a moda mudou.
+</p>
+
+<p class="assina">
+— Bianca, João Miguel e Luana
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- CARDÁPIO EM DESTAQUE -->
+
+<section class="band">
+
+<div class="wrap narrow">
+
+<div class="beans" aria-hidden="true">
+<span class="bean" style="--r:12deg"></span>
+<span class="bean" style="--r:-14deg"></span>
+</div>
+
+<h2>Escolha um café e um pedaço de bolo.</h2>
+
+<p>
+O bolo de cenoura é feito de manhã cedo, e o cappuccino vem com canela por cima.
+</p>
+
+<p class="slogan">
+Boas histórias começam com um bom café.
+</p>
+
+</div>
+
+</section>
+
+</main>
+
+<div class="xadrez"></div>
+
+
+</body>
+</html>
